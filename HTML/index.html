@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Green Tab Example</title>
+	<link rel="stylesheet" href="../css/home.css">
+	<style>
+	/* solid orange background for home page */
+	body {
+		background-color: #d6550a;
+		position: relative;
+		min-height: 100vh;
+		color: #fff;
+	}
+	/* ensure page content sits above any potential decorations */
+	.custom-tab, .menu-bar-tab, .farming-info, .animal-husbandry-info, .modern-tech-info, .foreign-farming-info { position: relative; z-index: 1; }
+	/* headings and text contrast on orange background */
+	.main-heading, h2, h1 { color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+	/* slightly translucent panels to separate content from background */
+	.crop-display, .farming-info, .animal-husbandry-info, .modern-tech-info, .foreign-farming-info { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #111; }
+	/* Minimal dropdown and display styling (page-specific override) */
+	.menu-dropdown { position: relative; display: inline-block; }
+	.dropdown-content { display: none; position: absolute; left: 0; top: 100%; background: #ffffff; border: 1px solid #ddd; box-shadow: 0 6px 12px rgba(0,0,0,0.08); padding: 8px; border-radius: 6px; z-index: 50; min-width: 220px; overflow: hidden; }
+	.dropdown-content.open { display: flex; flex-direction: column; gap: 6px; }
+	/* submenu links (changed from buttons) */
+	.dropdown-content .submenu-link { display: block; background: transparent; border: none; text-align: left; padding: 8px 10px; cursor: pointer; border-radius: 4px; color: #0b6b3a; text-decoration: none; opacity: 0; transform: translateY(-8px); }
+	.dropdown-content .submenu-link:hover { background: #f0f8f0; }
+	/* animation: items slide+fade in one by one */
+	@keyframes slideIn {
+		from { opacity: 0; transform: translateY(-8px); }
+		to   { opacity: 1; transform: translateY(0); }
+	}
+	.dropdown-content.open .submenu-link { animation: slideIn 260ms ease forwards; }
+	.dropdown-content.open .submenu-link:nth-child(1) { animation-delay: 0ms; }
+	.dropdown-content.open .submenu-link:nth-child(2) { animation-delay: 80ms; }
+	.dropdown-content.open .submenu-link:nth-child(3) { animation-delay: 160ms; }
+	.dropdown-content.open .submenu-link:nth-child(4) { animation-delay: 240ms; }
+	.dropdown-content.open .submenu-link:nth-child(5) { animation-delay: 320ms; }
+	.dropdown-content.open .submenu-link:nth-child(6) { animation-delay: 400ms; }
+	.crop-display { margin: 18px; padding: 14px; border: 1px solid #e0e8e0; background: #f7fffb; border-radius: 8px; }
+	.crop-display h3 { margin-top: 0; }
+
+	/* slideshow styles */
+	.slideshow { max-width:1100px; margin: 18px auto; position:relative; overflow:hidden; border-radius:8px; }
+	.slides { display:flex; transition:transform 0.6s ease; will-change:transform; }
+	.slide { min-width:100%; flex-shrink:0; }
+	.slide img { width:100%; height:360px; object-fit:cover; display:block; }
+	@media (max-width:700px){ .slide img{ height:200px } }
+	.slideshow .controls { position:absolute; top:50%; left:0; right:0; display:flex; justify-content:space-between; transform:translateY(-50%); padding:0 8px; z-index:2; }
+	.control-btn { background: rgba(0,0,0,0.35); color:#fff; border:none; padding:8px 10px; border-radius:4px; cursor:pointer; }
+	.indicators { text-align:center; margin-top:8px; }
+	.indicators button { width:10px; height:10px; border-radius:50%; margin:0 4px; border:none; background:rgba(255,255,255,0.45); cursor:pointer; }
+	.indicators button.active { background:#fff; }
+	</style>
+</head>
+<body>
+	<div class="custom-tab">
+		<div class="tab-image">
+			<img src="../images/krushimitra.png" alt="Left Image" class="tab-img">
+		</div>
+		<div class="tab-heading-space">
+			<h1 class="main-heading">शेतकऱ्यांचा विकास, हाच आमचा ध्यास</h1>
+		</div>
+	</div>
+
+	<!-- Slideshow using images from ../img/ -->
+	<section class="slideshow" aria-label="मुख्य स्लाइडशो">
+		<div class="slides" id="slides">
+			<div class="slide"><img src="../img/1.jpg" alt="slide 1"></div>
+			<div class="slide"><img src="../img/2.jpg" alt="slide 2"></div>
+			<div class="slide"><img src="../img/2.webp" alt="slide 3"></div>
+			<div class="slide"><img src="../img/3.jpg" alt="slide 4"></div>
+			<div class="slide"><img src="../img/4.webp" alt="slide 5"></div>
+			<div class="slide"><img src="img/6.jpg" alt="slide 6"></div>
+		</div>
+		<div class="controls">
+			<button class="control-btn" id="prev">◀</button>
+			<button class="control-btn" id="next">▶</button>
+		</div>
+		<div class="indicators" id="indicators"></div>
+	</section>
+
+	<div class="custom-tab menu-bar-tab">
+		<div class="tab-image"></div>
+		<div class="tab-heading-space">
+			<nav class="menu-bar">
+				<button class="menu-btn">Home ▼</button>
+				<div class="menu-dropdown">
+					<button class="menu-btn">Crops ▼</button>
+					<div class="dropdown-content">
+						<a class="submenu-link" href="crops_fruits.html">Fruit Vegitables</a>
+						<a class="submenu-link" href="crops_leafy.html">Leaf Vegetables</a>
+						<a class="submenu-link" href="crops_cash.html">Cash Crops</a>
+						<a class="submenu-link" href="crops_pulses.html">Legume</a>
+						<a class="submenu-link" href="crops_export.html">Export Crops</a>
+						<a class="submenu-link" href="crops_other.html">Other Crops</a>
+					</div>
+				</div>
+				<a class="menu-btn" href="information.html">Information ▼</a>
+				<a class="menu-btn" href="images.html">Images ▼</a>
+				<a class="menu-btn" href="contact.html">Contact Us ▼</a>
+						</nav>
+		</div>
+	</div>
+	<!-- Area where selected crop/category details will appear -->
+	<div id="crop-display" class="crop-display">
+		<p>कृपया 'Crops' मेनूमधील एखादी पंक्ती निवडा, येथे त्याबद्दल माहिती दिसेल.</p>
+	</div>
+
+
+	<div class="farming-info">
+		<h2>शेती</h2>
+		<p>
+			भारतातील शेती ही जगातील सर्वात मोठ्या व्यवसायांपैकी एक आहे. शेतकरी विविध पिके जसे की गहू, तांदूळ, ऊस, कापूस, भाजीपाला आणि फळे यांची लागवड करतात. आधुनिक तंत्रज्ञानाचा वापर करून उत्पादन वाढवता येते, जसे की ड्रिप सिंचन, सेंद्रिय शेती, आणि सुधारित बियाणे. शेतकऱ्यांसाठी सरकार विविध योजना आणि सबसिडी उपलब्ध करते, ज्यामुळे त्यांना आर्थिक मदत मिळते. पिकांची योग्य काळजी, माती परीक्षण, आणि वेळेवर खत व पाणी देणे हे उत्पादन वाढवण्यासाठी महत्त्वाचे आहे.
+		</p>
+		<ul>
+			<li>माती परीक्षण करून योग्य खत वापरा</li>
+			<li>सेंद्रिय शेतीचा अवलंब करा</li>
+			<li>पिकांना वेळेवर पाणी आणि संरक्षण द्या</li>
+			<li>सरकारी योजनांचा लाभ घ्या</li>
+		</ul>
+	</div>
+
+	<div class="animal-husbandry-info">
+		<h2>पशुपालन</h2>
+		<p>
+			पशुपालन हे ग्रामीण अर्थव्यवस्थेचा महत्त्वाचा भाग आहे. गायी, म्हशी, शेळ्या, कोंबड्या, डुकरे इत्यादींचे पालन करून शेतकरी दूध, मांस, अंडी आणि इतर उत्पादने मिळवतात. योग्य आहार, स्वच्छता, आणि वेळेवर लसीकरण हे पशुपालनात अत्यंत महत्त्वाचे आहे. सरकार पशुपालनासाठी विविध योजना आणि प्रशिक्षण कार्यक्रम राबवते.
+		</p>
+		<ul>
+			<li>पशूंना संतुलित आहार द्या</li>
+			<li>स्वच्छता आणि आरोग्याची काळजी घ्या</li>
+			<li>लसीकरण वेळेवर करा</li>
+			<li>सरकारी योजनांचा लाभ घ्या</li>
+		</ul>
+	</div>
+
+	<div class="modern-tech-info">
+		<h2>आधुनिक तंत्रज्ञान</h2>
+		<p>
+			आधुनिक तंत्रज्ञानाचा वापर शेती आणि पशुपालनात उत्पादन वाढवण्यासाठी केला जातो. ड्रोन, सोलर पंप, स्मार्ट सिंचन प्रणाली, मोबाइल अ‍ॅप्स, आणि सुधारित यंत्रसामग्री यांचा वापर शेतकरी मोठ्या प्रमाणावर करत आहेत. यामुळे वेळ, श्रम आणि खर्च वाचतो तसेच उत्पादनात वाढ होते.
+		</p>
+		<ul>
+			<li>ड्रोनद्वारे पिकांची देखरेख</li>
+			<li>सोलर पंपचा वापर</li>
+			<li>स्मार्ट सिंचन प्रणाली</li>
+			<li>मोबाइल अ‍ॅप्सद्वारे माहिती मिळवा</li>
+			<li>सुधारित यंत्रसामग्री वापरा</li>
+		</ul>
+	</div>
+
+	<div class="foreign-farming-info">
+		<h2>विदेशी शेती</h2>
+		<p>
+			विदेशी शेतीमध्ये आधुनिक तंत्रज्ञान, मोठ्या प्रमाणावर यांत्रिकीकरण, आणि उच्च उत्पादकता असते. अमेरिका, ऑस्ट्रेलिया, युरोपातील देशांमध्ये मोठ्या शेतजमिनी, ट्रॅक्टर, हार्वेस्टर, आणि स्मार्ट फॉर्मिंगचा वापर केला जातो. तिथे शेतकऱ्यांना सरकारी मदत, संशोधन, आणि निर्यात सुविधा मिळतात. भारतीय शेतकऱ्यांनीही या पद्धतींचा अभ्यास करून आपली शेती सुधारू शकते.
+		</p>
+		<ul>
+			<li>मोठ्या प्रमाणावर यांत्रिकीकरण</li>
+			<li>स्मार्ट फॉर्मिंग तंत्रज्ञान</li>
+			<li>सरकारी संशोधन आणि मदत</li>
+			<li>निर्यात सुविधा</li>
+			<li>उच्च उत्पादकता</li>
+		</ul>
+	</div>
+
+	<script>
+	// Dropdown toggle
+	document.addEventListener('click', function (e) {
+		const isMenuBtn = e.target.closest('.menu-dropdown, .menu-btn');
+		// toggle the crops dropdown specifically
+		const menuDropdown = document.querySelector('.menu-dropdown');
+		const dropdown = menuDropdown && menuDropdown.querySelector('.dropdown-content');
+		if (!menuDropdown) return;
+		if (e.target.closest('.menu-dropdown')) {
+			// click inside menu-dropdown: toggle when clicking the 'Crops' button
+			if (e.target.closest('.menu-dropdown').querySelector('button.menu-btn')) {
+				// specifically check if clicked element is the first menu-btn inside menu-dropdown
+				const btn = e.target.closest('button');
+				if (btn && btn.textContent.trim().startsWith('Crops')) {
+					dropdown.classList.toggle('open');
+				}
+			}
+		} else {
+			// click outside — close dropdown
+			dropdown.classList.remove('open');
+		}
+
+		// submenu handling
+		if (e.target.classList && e.target.classList.contains('submenu-btn')) {
+			const key = e.target.textContent.replace(/"/g, '').trim();
+			const display = document.getElementById('crop-display');
+			let html = '';
+			switch (key) {
+				case 'फळभाज्या':
+					html = '<h3>फळभाज्या</h3><p>फळभाज्या म्हणजे आपली कीटकनाशक व खत सदस्य उपायांसह लागवड करावी जाणारी फळची पिके — सफरचंद, केळी, संत्री इत्यादी.</p>';
+					break;
+				case 'पालेभाज्या':
+					html = '<h3>पालेभाज्या</h3><p>पालेभाज्या — पालक, मेथी, कोथिंबीर सारख्या पालेभाज्या झाडांच्या रोपांची माहिती व लागवड तंत्र.</p>';
+					break;
+				case 'नगदी पिके':
+					html = '<h3>नगदी पिके</h3><p>नगदी पिके म्हणजे ज्या पिकांना कमी खर्चात चांगली नफा मिळतो — उदा. शेंगदाणे, कांदा, बटाटा इ.</p>';
+					break;
+				case 'कडधान्य पिके':
+					html = '<h3>कडधान्य पिके</h3><p>कडधान्ये — हरभरा, मूग, उडद इ. जमिनीची ही सुधारणा करतात आणि नत्रे वाढवतात.</p>';
+					break;
+				case 'निर्यात पिके':
+					html = '<h3>निर्यात पिके</h3><p>निर्यात पिके म्हणजे उच्च बाजारभाव मिळवणारी पिके — मसाले, कापूस, काही फळे इत्यादी.</p>';
+					break;
+				case 'इतर पिके':
+					html = '<h3>इतर पिके</h3><p>इतर स्थानिक आणि विशेष पिके — औषधी वनस्पती, बिझनेस स्पेशल्टी पिके इ.</p>';
+					break;
+				default:
+					html = '<h3>' + key + '</h3><p>या पिकाबद्दल माहिती लवकरच येईल.</p>';
+			}
+			display.innerHTML = html;
+			// close dropdown after selection
+			dropdown.classList.remove('open');
+		}
+	});
+
+	// Simple slideshow logic
+	(function () {
+		const slidesEl = document.getElementById('slides');
+		const slides = slidesEl ? Array.from(slidesEl.children) : [];
+		const indicatorsEl = document.getElementById('indicators');
+		let index = 0;
+		let interval = null;
+		function go(i) {
+			index = (i + slides.length) % slides.length;
+			slidesEl.style.transform = `translateX(${-index * 100}%)`;
+			Array.from(indicatorsEl.children).forEach((b,idx)=> b.classList.toggle('active', idx===index));
+		}
+		function next(){ go(index+1); }
+		function prev(){ go(index-1); }
+		function start(){ interval = setInterval(next, 3500); }
+		function stop(){ clearInterval(interval); interval = null; }
+		// build indicators
+		if (indicatorsEl && slides.length) {
+			slides.forEach((s, i)=>{
+				const b = document.createElement('button');
+				b.addEventListener('click', ()=> { go(i); });
+				indicatorsEl.appendChild(b);
+			});
+		}
+		// controls
+		const nextBtn = document.getElementById('next');
+		const prevBtn = document.getElementById('prev');
+		nextBtn && nextBtn.addEventListener('click', ()=>{ next(); stop(); start(); });
+		prevBtn && prevBtn.addEventListener('click', ()=>{ prev(); stop(); start(); });
+		// pause on hover
+		const slideshow = document.querySelector('.slideshow');
+		slideshow && slideshow.addEventListener('mouseenter', stop);
+		slideshow && slideshow.addEventListener('mouseleave', start);
+		// init
+		if (slides.length) { go(0); start(); }
+	})();
+	</script>
+</body>
+</html>
+

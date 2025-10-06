@@ -1,0 +1,50 @@
+.custom-tab {
+  background: #0ad61b;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.tab-heading-space {
+  /* ensure heading area expands and centers its content */
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-heading1{
+    display: flex;
+    text-align: center;
+    justify-content: center;
+}
+
+/* Page background and contrast adjustments for crop pages only */
+.crops-page {
+  background-color: #d6550a;
+  color: #ffffff; /* default text color on orange background */
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+/* Ensure headings and navigation remain readable inside crop pages */
+.crops-page h1,
+.crops-page h2,
+.crops-page h3 {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+
+.crops-page a,
+.crops-page .menu-btn,
+.crops-page .submenu-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* If any custom-tab has a bright background, add subtle border to separate it */
+.custom-tab {
+  border: 1px solid rgba(0,0,0,0.06);
+}

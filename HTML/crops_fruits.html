@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>फळभाज्या</title>
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/crops.css">
+  <style>
+    /* simple responsive gallery for vegetable images */
+    .gallery { display:grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:16px; }
+    .gallery a { display:block; border-radius:8px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.08); }
+    .gallery img { width:100%; height:120px; object-fit:cover; display:block; }
+    @media (min-width:900px){ .gallery img{ height:140px } }
+    /* vegetable info section */
+    .crop-info { background: rgba(255,255,255,0.06); padding:14px; border-radius:8px; margin:12px 0; }
+    .crop-info h2 { margin:0 0 8px 0; font-size:1.2rem; }
+    .crop-info ul { margin:6px 0 0 18px; }
+    /* menu-dropdown animation and submenu reveal (match home page) */
+    .menu-dropdown { position: relative; display: inline-block; }
+    .dropdown-content { display: none; position: absolute; left: 0; top: 100%; background: #ffffff; border: 1px solid #ddd; box-shadow: 0 6px 12px rgba(0,0,0,0.08); padding: 8px; border-radius: 6px; z-index: 50; min-width: 220px; overflow: hidden; }
+    .dropdown-content.open { display: flex; flex-direction: column; gap: 6px; }
+    .dropdown-content .submenu-link { display: block; background: transparent; border: none; text-align: left; padding: 8px 10px; cursor: pointer; border-radius: 4px; color: #0b6b3a; text-decoration: none; opacity: 0; transform: translateY(-8px); }
+    .dropdown-content .submenu-link:hover { background: #f0f8f0; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .dropdown-content.open .submenu-link { animation: slideIn 260ms ease forwards; }
+    .dropdown-content.open .submenu-link:nth-child(1) { animation-delay: 0ms; }
+    .dropdown-content.open .submenu-link:nth-child(2) { animation-delay: 80ms; }
+    .dropdown-content.open .submenu-link:nth-child(3) { animation-delay: 160ms; }
+    .dropdown-content.open .submenu-link:nth-child(4) { animation-delay: 240ms; }
+    .dropdown-content.open .submenu-link:nth-child(5) { animation-delay: 320ms; }
+    .dropdown-content.open .submenu-link:nth-child(6) { animation-delay: 400ms; }
+  </style>
+</head>
+<body class="crops-page">
+<div class="custom-tab">
+    <div class="tab-image">
+        <img src="../images/krushimitra.png" alt="Left Image" class="tab-img">
+    </div>
+    <div class="tab-heading-space">
+        <h1 class="main-heading">शेतकऱ्यांचा विकास, हाच आमचा ध्यास</h1>
+    </div>
+</div>
+  <div class="custom-tab menu-bar-tab">
+    <div class="tab-image"></div>
+    <div class="tab-heading-space">
+      <nav class="menu-bar">
+        <button class="menu-btn">Home ▼</button>
+        <div class="menu-dropdown">
+          <button class="menu-btn">Crops ▼</button>
+          <div class="dropdown-content">
+            <a class="submenu-link" href="crops_fruits.html">Fruit Vegitables</a>
+            <a class="submenu-link" href="crops_leafy.html">Leaf Vegetables</a>
+            <a class="submenu-link" href="crops_cash.html">Cash Crops</a>
+            <a class="submenu-link" href="crops_pulses.html">Legume</a>
+            <a class="submenu-link" href="crops_export.html">Export Crops</a>
+            <a class="submenu-link" href="crops_other.html">Other Crops</a>
+          </div>
+        </div>
+        <a class="menu-btn" href="information.html">Information ▼</a>
+        <a class="menu-btn" href="images.html">Images ▼</a>
+        <a class="menu-btn" href="contact.html">Contact Us ▼</a>
+      </nav>
+    </div>
+  </div>
+  <a class="back" href="home.html">← परत जा</a>
+  <h1>फळभाज्या</h1>
+  <p>सफरचंद, केळ, संत्री, आंबा इत्यादी फळभाज्या, पोषणमूल्य आणि बाजारभाव लक्षात घेऊन निवडाव्यात.</p>
+
+  <section class="crop-info" aria-labelledby="veg-info-title">
+    <h2 id="veg-info-title">भाजीपाला — माहिती आणि लागवड टिप्स</h2>
+    <p>भाजीपाला (भाजीपाला आणि फळभाज्या) निरनिराळ्या सुपीक मातीमध्ये चांगले तयार होतात. खालील सामान्य मार्गदर्शक तत्त्वे उपयोगी पडतात:</p>
+    <ul>
+      <li><strong>माती आणि वायर्य:</strong> हलकी ते मध्यम चिकट, सुपीक, चांगला निचरा असलेली माती उत्तम; pH 6.0–7.0 राखा.</li>
+      <li><strong>बियाणे व लागवड:</strong> दर्जेदार प्रमाणित बियाणे वापरा; लागवडीचे अंतर पिकाच्या प्रकारानुसार ठेवा (उदा. टोमॅटो/शिमला मिर्ची: 45–60 सेमी).</li>
+      <li><strong>सिंचन:</strong> मैदानी पिकांसाठी नियमित आणि समतोल सिंचन आवश्यक; बियाण्यांपासून पाटण्यापर्यंत जास्त पाणी न द्या.</li>
+      <li><strong>खते व पोषण:</strong> नायट्रोजन, फॉस्फरस, पोटॅशियम संतुलित मात्रेत द्या; खताचे प्रमाण माती चाचणीनुसार समायोजित करा; सेंद्रीय खत वापरून जमिनीची उत्पादकता वाढवा.</li>
+      <li><strong>रोग व कीड नियंत्रण:</strong> सुरुवातीला निरीक्षण करा; जैविक नियंत्रण पद्धती (निसर्गिन किटकनाशके, फंदीच्या नियंत्रणासाठी चांगले व्यवस्थापन) वापरा; आवश्यकतेनुसार प्रमाणित रासायनिक वापर करा.</li>
+      <li><strong>कापणी व विपणन:</strong> योग्य पक्वतेत कापणी करा; बाजाराची मागणी आणि दर्जा लक्षात घेऊन वेळेत विक्री करा ज्यामुळे चांगला भाव मिळतो.</li>
+    </ul>
+  </section>
+
+  <!-- Vegetable / fruit gallery: 10 images -->
+  <section class="gallery" aria-label="Vegetable images gallery">
+    <a href="../images/BHENDI.jpg" target="_blank"><img src="../images/BHENDI.jpg" alt="Bhendi (Okra)"></a>
+    <a href="../images/KAKADI.webp" target="_blank"><img src="../images/KAKADI.webp" alt="Kakadi (Cucumber)"></a>
+    <a href="../images/KARLI.jpg" target="_blank"><img src="../images/KARLI.jpg" alt="Karli (Cauliflower)"></a>
+    <a href="../images/KOBI.jpg" target="_blank"><img src="../images/KOBI.jpg" alt="Kobi (Cabbage)"></a>
+    <a href="../images/MIRCHI.jpg" target="_blank"><img src="../images/MIRCHI.jpg" alt="Mirchi (Chilli)"></a>
+    <a href="../images/SHIMLA MIRCHI.jpg" target="_blank"><img src="../images/SHIMLA MIRCHI.jpg" alt="Shimla Mirchi (Capsicum)"></a>
+    <a href="../images/TOMATO.png" target="_blank"><img src="../images/TOMATO.png" alt="Tomato"></a>
+    <a href="../images/TOMATO.pjpeg" target="_blank"><img src="../images/TOMATO.pjpeg" alt="Tomato variant"></a>
+    <a href="../images/KALINGAD.jpg" target="_blank"><img src="../images/KALINGAD.jpg" alt="Kalingad"></a>
+    <a href="../images/US.jpg" target="_blank"><img src="../images/US.jpg" alt="US image (crop)"></a>
+  </section>
+  <script>
+    // Dropdown toggle: mimic home page behavior (click to open/close Crops submenu)
+    document.addEventListener('click', function (e) {
+      const menuDropdown = document.querySelector('.menu-dropdown');
+      const dropdown = menuDropdown && menuDropdown.querySelector('.dropdown-content');
+      if (!menuDropdown || !dropdown) return;
+      if (e.target.closest('.menu-dropdown')) {
+        const btn = e.target.closest('button');
+        if (btn && btn.classList.contains('menu-btn') && btn.textContent.trim().startsWith('Crops')) {
+          dropdown.classList.toggle('open');
+        }
+      } else {
+        dropdown.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>

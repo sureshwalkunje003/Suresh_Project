@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>माहिती - Information</title>
+  <link rel="stylesheet" href="../css/home.css">
+  <style>
+    /* Background image fitted to body with overlay */
+    body {
+      font-family: Arial, sans-serif; padding: 18px; color: #123;
+      background-image: url('../images/krushimitra.png');
+      background-size: cover; background-position: center center; background-attachment: fixed;
+      min-height: 100vh; position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; background: rgba(0,0,0,0.32); z-index: 0; pointer-events: none;
+    }
+    .container { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+    h1 { color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.45); }
+    a.back { display: inline-block; margin-bottom: 12px; color: #fff; text-decoration: none; }
+    /* panels readability */
+    .container p, .container ul { background: rgba(255,255,255,0.04); padding:10px; border-radius:6px; border:1px solid rgba(255,255,255,0.06); }
+  </style>
+</head>
+<body>
+<div class="custom-tab">
+    <div class="tab-image">
+        <img src="../images/krushimitra.png" alt="Left Image" class="tab-img">
+    </div>
+    <div class="tab-heading-space">
+        <h1 class="main-heading">शेतकऱ्यांचा विकास, हाच आमचा ध्यास</h1>
+    </div>
+</div>
+  <div class="container">
+    <a class="back" href="home.html">← Home</a>
+      <div class="custom-tab menu-bar-tab">
+          <div class="tab-image"></div>
+          <div class="tab-heading-space">
+              <nav class="menu-bar">
+                  <button class="menu-btn">Home ▼</button>
+                  <div class="menu-dropdown">
+                      <button class="menu-btn">Crops ▼</button>
+                      <div class="dropdown-content">
+                          <a class="submenu-link" href="crops_fruits.html">Fruit Vegitables</a>
+                          <a class="submenu-link" href="crops_leafy.html">Leaf Vegetables</a>
+                          <a class="submenu-link" href="crops_cash.html">Cash Crops</a>
+                          <a class="submenu-link" href="crops_pulses.html">Legume</a>
+                          <a class="submenu-link" href="crops_export.html">Export Crops</a>
+                          <a class="submenu-link" href="crops_other.html">Other Crops</a>
+                      </div>
+                  </div>
+                  <a class="menu-btn" href="information.html">Information ▼</a>
+                  <a class="menu-btn" href="images.html">Images ▼</a>
+                  <a class="menu-btn" href="contact.html">Contact Us ▼</a>
+              </nav>
+          </div>
+      </div>
+    <h1>शेतकरी माहिती</h1>
+    <p>या पृष्ठावर तुम्हाला शेती संदर्भातील महत्त्वाची माहिती मिळेल — पिकांची काळजी, जागरूकता मोहिम, सरकारी योजना, संपर्क माहिती आणि प्रशिक्षण कार्यक्रम यांची सूची.</p>
+    <h2>संपर्क आणि सहायता</h2>
+    <p>स्थानिक कृषी विस्तार अधिकारी (Krishi Vistar Adhikari) किंवा जिल्हा कृषी कार्यालयाशी संपर्क साधा. खाली काही सामान्य स्रोत दिले आहेत:</p>
+    <ul>
+      <li>कृषी कार्यालय — स्थानिक जिल्हा कार्यालय</li>
+      <li>कृषी मार्गदर्शन केंद्रे</li>
+      <li>ऑनलाइन पोर्टल्स व मोबाईल अ‍ॅप्स</li>
+    </ul>
+      <a class="back" href="home.html">← परत जा</a>
+    <h2>महत्वाचे टिप्स</h2>
+    <ul>
+      <li>माती परीक्षण करा आणि त्यानुसार खत वापरा.</li>
+      <li>ड्रिप सिंचन वापरून पाण्याची बचत करा.</li>
+      <li>रोग-कीड वाटपासाठी नित्य निरीक्षण करा.</li>
+    </ul>
+  </div>
+</body>
+</html>

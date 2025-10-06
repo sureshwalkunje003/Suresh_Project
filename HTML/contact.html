@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="../css/home.css">
+  <style>
+    body { background-color: #ffd9b3; /* light orange */ font-family: Arial, sans-serif; margin:0; color:#222 }
+    .container { max-width:900px; margin:24px auto; padding:18px; }
+    .card { background: #fff; padding:18px; border-radius:8px; box-shadow:0 8px 20px rgba(0,0,0,0.08) }
+    label{ display:block; margin-top:12px; font-weight:600 }
+    input[type=text], input[type=email], textarea{ width:100%; padding:10px; margin-top:6px; border-radius:6px; border:1px solid #ccc; box-sizing:border-box }
+    textarea{ min-height:120px }
+    .actions{ margin-top:14px; display:flex; gap:12px; align-items:center }
+    .btn-submit{ background:#ff8c42; color:#fff; border:none; padding:10px 16px; border-radius:6px; cursor:pointer }
+    .note{ margin-top:10px; color:#555 }
+    .back { margin-bottom:12px; display:inline-block }
+    .custom-tab { text-align: center; background-color: #fff; padding: 10px; border-radius: 8px; margin-bottom: 24px; }
+    .tab-image { display: inline-block; vertical-align: middle; }
+    .tab-img { max-width: 100px; height: auto; }
+    .tab-heading-space { display: inline-block; vertical-align: middle; }
+    .main-heading { font-size: 24px; margin: 0; color: #333; }
+  </style>
+</head>
+<body>
+<div class="custom-tab">
+    <div class="tab-image">
+        <img src="../images/krushimitra.png" alt="Left Image" class="tab-img">
+    </div>
+    <div class="tab-heading-space">
+        <h1 class="main-heading">शेतकऱ्यांचा विकास, हाच आमचा ध्यास</h1>
+    </div>
+</div>
+  <div class="custom-tab menu-bar-tab">
+    <div class="tab-image"></div>
+    <div class="tab-heading-space">
+      <nav class="menu-bar">
+        <button class="menu-btn">Home ▼</button>
+        <div class="menu-dropdown">
+          <button class="menu-btn">Crops ▼</button>
+          <div class="dropdown-content">
+            <a class="submenu-link" href="crops_fruits.html">Fruit Vegitables</a>
+            <a class="submenu-link" href="crops_leafy.html">Leaf Vegetables</a>
+            <a class="submenu-link" href="crops_cash.html">Cash Crops</a>
+            <a class="submenu-link" href="crops_pulses.html">Legume</a>
+            <a class="submenu-link" href="crops_export.html">Export Crops</a>
+            <a class="submenu-link" href="crops_other.html">Other Crops</a>
+          </div>
+        </div>
+        <a class="menu-btn" href="information.html">Information ▼</a>
+        <a class="menu-btn" href="images.html">Images ▼</a>
+        <a class="menu-btn" href="contact.html">Contact Us ▼</a>
+      </nav>
+    </div>
+  </div>
+  <div class="container">
+    <a class="back" href="home.html">← परत जा</a>
+    <div class="card">
+      <h1>Contact / संपर्क</h1>
+      <p class="note">For more information contact us. Mob 8011 258 256. </p>
+      <h1 class="note">Your Feedback is valuable for us.</h1>
+      <form onsubmit="alert('Demo: form submitted (no backend)'); return false;">
+        <label for="name">Name / नाव</label>
+        <input id="name" type="text" placeholder="Your name">
+        <label for="email">Email / ईमेल</label>
+        <input id="email" type="email" placeholder="you@example.com">
+        <label for="message">Message / संदेश</label>
+        <textarea id="message" placeholder="Write your message..."></textarea>
+        <div class="actions">
+          <button class="btn-submit" type="submit">Send / पाठवा</button>
+          <span class="note">Or email: <strong>info@example.com</strong></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Images - Slideshow</title>
+  <link rel="stylesheet" href="../css/home.css">
+  <style>
+    /* Solid orange background for images page */
+    body{
+      font-family: Arial, sans-serif;
+      color: #ffffff;
+      background-color: #d6550a; /* requested color */
+      margin: 0;
+    }
+    /* slideshow container sits on top of orange background */
+    .slideshow {
+      max-width: 900px;
+      margin: 24px auto;
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      background: rgba(255,255,255,0.06); /* very subtle panel so images stand out */
+      backdrop-filter: blur(2px);
+    }
+    .slides { display:flex; transition:transform 0.6s ease; }
+    .slide { min-width:100%; box-sizing:border-box; }
+    .slide img{ width:100%; height:460px; object-fit:cover; display:block; }
+    .controls{ position:absolute; top:50%; left:0; right:0; display:flex; justify-content:space-between; transform:translateY(-50%); padding:0 10px; }
+  .btn{ background:rgba(0,0,0,0.45); color:white; border:none; padding:8px 12px; border-radius:4px; cursor:pointer; }
+    .thumbnails{ display:flex; gap:8px; justify-content:center; margin-top:12px; flex-wrap:wrap }
+    .thumb{ width:80px; height:60px; overflow:hidden; border-radius:4px; cursor:pointer; border:2px solid transparent }
+    .thumb img{ width:100%; height:100%; object-fit:cover }
+    .thumb.active{ border-color:#ffffff }
+    h1 { color: #ffffff }
+    a { color: #ffffff }
+  </style>
+</head>
+<body>
+<div class="custom-tab">
+    <div class="tab-image">
+        <img src="../images/krushimitra.png" alt="Left Image" class="tab-img">
+    </div>
+    <div class="tab-heading-space">
+        <h1 class="main-heading">शेतकऱ्यांचा विकास, हाच आमचा ध्यास</h1>
+    </div>
+</div>
+  <div class="custom-tab menu-bar-tab">
+    <div class="tab-image"></div>
+    <div class="tab-heading-space">
+      <nav class="menu-bar">
+        <button class="menu-btn">Home ▼</button>
+        <div class="menu-dropdown">
+          <button class="menu-btn">Crops ▼</button>
+          <div class="dropdown-content">
+            <a class="submenu-link" href="crops_fruits.html">Fruit Vegitables</a>
+            <a class="submenu-link" href="crops_leafy.html">Leaf Vegetables</a>
+            <a class="submenu-link" href="crops_cash.html">Cash Crops</a>
+            <a class="submenu-link" href="crops_pulses.html">Legume</a>
+            <a class="submenu-link" href="crops_export.html">Export Crops</a>
+            <a class="submenu-link" href="crops_other.html">Other Crops</a>
+          </div>
+        </div>
+        <a class="menu-btn" href="information.html">Information ▼</a>
+        <a class="menu-btn" href="images.html">Images ▼</a>
+        <a class="menu-btn" href="contact.html">Contact Us ▼</a>
+      </nav>
+    </div>
+  </div>
+  <div style="max-width:1000px;margin:12px auto;padding:0 12px;">
+  <a class="back" href="home.html">← Back To HOME</a>
+    <h1>पिकांचे फोटो स्लाइडशो</h1>
+    <div class="slideshow" id="slideshow">
+      <div class="slides" id="slides">
+        <div class="slide"><img src="../images/BHENDI.jpg" alt="BHENDI"></div>
+        <div class="slide"><img src="../images/FLAVER.jpg" alt="FLAVER"></div>
+        <div class="slide"><img src="../images/GERBERIA.jpg" alt="GERBERIA"></div>
+        <div class="slide"><img src="../images/GULAB.jpg" alt="GULAB"></div>
+        <div class="slide"><img src="../images/KAKADI.webp" alt="KAKADI"></div>
+        <div class="slide"><img src="../images/KALINGAD.jpg" alt="KALINGAD"></div>
+        <div class="slide"><img src="../images/KARLI.jpg" alt="KARLI"></div>
+        <div class="slide"><img src="../images/KOBI.jpg" alt="KOBI"></div>
+        <div class="slide"><img src="../images/MIRCHI.jpg" alt="MIRCHI"></div>
+        <div class="slide"><img src="../images/TOMATO.png" alt="TOMATO"></div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="prev">◀</button>
+        <button class="btn" id="next">▶</button>
+      </div>
+    </div>
+    <div class="thumbnails" id="thumbs">
+      <div class="thumb"><img src="../images/BHENDI.jpg" data-index="0"></div>
+      <div class="thumb"><img src="../images/FLAVER.jpg" data-index="1"></div>
+      <div class="thumb"><img src="../images/GERBERIA.jpg" data-index="2"></div>
+      <div class="thumb"><img src="../images/GULAB.jpg" data-index="3"></div>
+      <div class="thumb"><img src="../images/KAKADI.webp" data-index="4"></div>
+      <div class="thumb"><img src="../images/KALINGAD.jpg" data-index="5"></div>
+      <div class="thumb"><img src="../images/KARLI.jpg" data-index="6"></div>
+      <div class="thumb"><img src="../images/KOBI.jpg" data-index="7"></div>
+      <div class="thumb"><img src="../images/MIRCHI.jpg" data-index="8"></div>
+      <div class="thumb"><img src="../images/TOMATO.png" data-index="9"></div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const slidesEl = document.getElementById('slides');
+      const total = slidesEl.children.length;
+      let index = 0;
+      const interval = 3500; // ms
+      let timer = null;
+      const update = () => {
+        slidesEl.style.transform = `translateX(-${index * 100}%)`;
+        // thumbnails active
+        document.querySelectorAll('.thumb').forEach((t,i)=> t.classList.toggle('active', i===index));
+      }
+      const next = () => { index = (index+1) % total; update(); }
+      const prev = () => { index = (index-1+total) % total; update(); }
+      document.getElementById('next').addEventListener('click', ()=>{ next(); resetTimer(); });
+      document.getElementById('prev').addEventListener('click', ()=>{ prev(); resetTimer(); });
+      document.getElementById('thumbs').addEventListener('click', (e)=>{
+        const img = e.target.closest('img[data-index]');
+        if(!img) return;
+        index = parseInt(img.dataset.index,10); update(); resetTimer();
+      });
+      const startTimer = ()=> timer = setInterval(next, interval);
+      const resetTimer = ()=> { if(timer) clearInterval(timer); startTimer(); }
+      // pause on hover
+      const slideshow = document.getElementById('slideshow');
+      slideshow.addEventListener('mouseenter', ()=>{ if(timer) clearInterval(timer); });
+      slideshow.addEventListener('mouseleave', ()=>{ startTimer(); });
+      // init
+      update(); startTimer();
+    })();
+  </script>
+</body>
+</html>
